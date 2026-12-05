@@ -6,6 +6,6 @@ vendas <- tibble(
   vendas = c(1000, 1500, 800, 1200, 900)
 )
 resultado <- vendas %>%
-  select(regiao == "Sudeste") %>%
-  filter(produto, vendas) %>%
-  arrange(desc(produto))
+  filter(regiao == "Sudeste") %>%
+  select(produto, vendas) %>%
+  arrange(desc(vendas))

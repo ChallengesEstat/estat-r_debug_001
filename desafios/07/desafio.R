@@ -7,6 +7,5 @@ clientes <- data.frame(
 )
 clientes_limpos <- clientes %>%
   mutate(nome=str_to_upper(nome), nome=str_trim(nome)) %>%
-  filter(idade > 0) %>%
-  distinct(nome) %>%
-  mutate(idade=replace_na(idade,0))
+  distinct(id, nome, idade, cidade)
+

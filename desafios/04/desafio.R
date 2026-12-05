@@ -7,10 +7,12 @@ vendas <- data.frame(
 resultado <- vendas %>%
   group_by(regiao) %>%
   summarise(
-    faturamento = mean(valor),
-    total_vendas = sum(valor),
-    ticket_medio = sum(valor) / n(),
+    faturamento = sum(valor * quantidade),
+    total_vendas = sum(quantidade),
+    ticket_medio = sum(valor * quantidade) / sum(quantidade),
     .groups = "drop"
   ) %>%
   filter(faturamento > 3000) %>%
-  arrange(regiao)
+  arrange(desc(faturamento))
+
+
